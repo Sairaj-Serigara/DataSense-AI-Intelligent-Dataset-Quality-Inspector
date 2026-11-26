@@ -16,13 +16,14 @@ if uploaded_file is not None:
     else:
         df = pd.read_excel(uploaded_file)
 
+    # Store dataset in session
+    st.session_state["dataset"] = df
+    st.session_state["filename"] = uploaded_file.name
+
     st.success("✅ Dataset uploaded successfully!")
 
-    st.subheader("Dataset Preview")
-
-    st.dataframe(df.head())
-
-    st.subheader("Dataset Information")
+    # File Information
+    st.subheader("📄 File Information")
 
     col1, col2, col3 = st.columns(3)
 
@@ -35,3 +36,6 @@ if uploaded_file is not None:
     with col3:
         memory = df.memory_usage(deep=True).sum() / (1024 * 1024)
         st.metric("Memory", f"{memory:.2f} MB")
+
+    st.subheader("👀 Dataset Preview")
+    st.dataframe(df.head(10), use_container_width=True)
